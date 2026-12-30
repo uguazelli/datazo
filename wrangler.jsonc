@@ -26,14 +26,13 @@
     }
   ],
   "vars": {
-    "LEAD_TO_EMAIL": "hello@datazo.io",
+    "LEAD_TO_EMAIL": "guazelli.ugo@gmail.com",
     "LEAD_FROM_EMAIL": "leads@datazo.io",
     "LEAD_FROM_NAME": "Datazo Lead Intake",
     "SEND_CONFIRMATION_TO_LEAD": "false"
-  }
-  // Uncomment after adding datazo.io to your Cloudflare account:
-  // "routes": [
-  //   { "pattern": "datazo.io", "custom_domain": true },
-  //   { "pattern": "www.datazo.io", "custom_domain": true }
-  // ]
+  },
+  "routes": [
+    { "pattern": "datazo.io", "custom_domain": true },
+    { "pattern": "www.datazo.io", "custom_domain": true }
+  ]
 }

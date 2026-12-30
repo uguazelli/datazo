@@ -367,8 +367,8 @@ async function handleLeadRequest(request, env, ctx) {
 
       const autoReplyTask = env.EMAIL.send({
         to: { email: data.email, name: data.name },
-        from: { email: toEmail, name: 'Datazo' },
-        replyTo: { email: toEmail, name: 'Datazo' },
+        from: { email: fromEmail, name: 'Datazo' },
+        replyTo: { email: 'hello@datazo.io', name: 'Datazo' },
         subject: 'We received your Datazo lead request',
         text: confirmation.text,
         html: confirmation.html,
