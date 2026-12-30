@@ -1,18 +1,22 @@
 # Datazo (`datazo.io`)
 
-Single-page B2B lead list and data enrichment website built for **Cloudflare Workers + Static Assets + Cloudflare Email Service** with zero build dependencies.
+Single-page B2B lead list and data enrichment website deployed on **Cloudflare Workers + Static Assets + Cloudflare Email Service**, auto-deploying on every push to `main`.
+
+- **Live URLs:** https://datazo.io · https://www.datazo.io
+- **Repository:** https://github.com/uguazelli/datazo
 
 ## Project Structure
 
 ```text
 public/
   index.html    # 7-section marketing site (sticky nav, hero, sample data, steps, pricing, form, footer)
-  styles.css    # Crisp light-mode design system (Inter + JetBrains Mono)
-  app.js        # Interactive table filters/inspector, CSV copy/download, plan pre-selection, form submission
+  styles.css    # Crisp light-mode design system (Inter + JetBrains Mono, fully tokenized)
+  app.js        # Interactive filters/inspector, CSV export, plan sync, signal chips, draft persistence, form submit
   favicon.svg   # Geometric Datazo mark
+  og-image.png  # 1200×630 Open Graph / social preview card
 src/
   index.js      # Cloudflare Worker handling POST /api/lead-request via env.EMAIL.send() + static ASSETS
-wrangler.jsonc  # Worker configuration, static assets routing, observability, and send_email binding
+wrangler.jsonc  # Worker configuration, custom domain routes, assets, observability, and send_email binding
 ```
 
 ## Local Preview
@@ -31,36 +35,20 @@ cf dev
 npx wrangler dev
 ```
 
-## Cloudflare Domain & Email Setup
+## Live Cloudflare Setup (Active)
 
-1. **Add `datazo.io` to Cloudflare** (DNS zone active in your account).
-2. **Set up Email Routing for `hello@datazo.io`** so replies and direct inquiries forward to your real inbox:
-   ```bash
-   npx wrangler email routing enable datazo.io
-   npx wrangler email routing addresses create your-real-inbox@example.com
-   ```
-   Then map `hello@datazo.io` to that verified destination in **Cloudflare Dashboard → Email → Email Routing → Routing rules**.
-3. **Enable Cloudflare Email Sending on `datazo.io`** so the Worker can send form submissions from `leads@datazo.io` to `hello@datazo.io`:
-   ```bash
-   npx wrangler email sending enable datazo.io
-   ```
-   *(You can also enable it under **Cloudflare Dashboard → Email → Email Sending**.)*
-4. **Attach your custom domain** by uncommenting the `routes` block in `wrangler.jsonc` (or adding `datazo.io` and `www.datazo.io` under **Workers & Pages → datazo → Settings → Domains & Routes**).
-5. **Deploy**:
-   ```bash
-   cf deploy
-   # or
-   npx wrangler deploy
-   ```
+- **Custom Domains:** `datazo.io` and `www.datazo.io` bound via `wrangler.jsonc` `routes`.
+- **Auto-Deploy:** GitHub (`uguazelli/datazo`, branch `main`) is connected to Cloudflare Workers Builds (`npx wrangler deploy`).
+- **Email Routing (Inbound):** `hello@datazo.io` and catch-all `*@datazo.io` forward to `guazelli.ugo@gmail.com`.
+- **Email Sending (Outbound Form Intake):** Enabled on `datazo.io` (`cf-bounce.datazo.io` MX/SPF/DKIM). Form submissions deliver from `leads@datazo.io` to `guazelli.ugo@gmail.com` with `Reply-To` set to the prospect's work email.
+- **Gmail Reply Setup:** Apex SPF includes `_spf.google.com` and `_dmarc.datazo.io` uses `p=none` so replies from `hello@datazo.io` via Gmail SMTP work on Cloudflare's free plan.
 
-## Environment Variables & Optional Upgrades
+## Environment Variables (`wrangler.jsonc`)
 
-Configured in `wrangler.jsonc` under `vars`:
-
-- `LEAD_TO_EMAIL` (`hello@datazo.io`) — destination inbox for new lead requests.
+- `LEAD_TO_EMAIL` (`guazelli.ugo@gmail.com`) — destination inbox for new lead requests.
 - `LEAD_FROM_EMAIL` (`leads@datazo.io`) — verified sender address on your Cloudflare Email Sending domain.
 - `LEAD_FROM_NAME` (`Datazo Lead Intake`) — display name for lead alert emails.
-- `SEND_CONFIRMATION_TO_LEAD` (`"false"`) — set to `"true"` to also send an automated confirmation email to the prospect.
+- `SEND_CONFIRMATION_TO_LEAD` (`"false"`) — set to `"true"` to also send an automated confirmation email to the prospect (requires Workers Paid plan for non-verified recipients).
 
 ### Optional: Cloudflare Turnstile Bot Protection
 
