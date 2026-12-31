@@ -84,7 +84,7 @@ const SAMPLE_LEADS = [
 const PLAN_OPTIONS = [
   'Free 25-Lead Sample',
   '500 Leads - $350',
-  '1,000 Leads - $500',
+  '1,000 Leads - $600',
   'Weekly Retainer - $500/mo',
 ];
 
@@ -99,10 +99,10 @@ const PLAN_META = {
     confirmTitle: 'Trial Batch requested — your 25 free sample leads are queued.',
     note: 'Trial Batch selected ($350 one-time) — we send 25 free verified leads first before any payment.',
   },
-  '1,000 Leads - $500': {
+  '1,000 Leads - $600': {
     buttonLabel: 'Request Growth Batch + 25 Free Leads',
     confirmTitle: 'Growth Batch requested — your 25 free sample leads are queued.',
-    note: 'Growth Batch selected ($500 one-time) — we send 25 free verified leads first before any payment.',
+    note: 'Growth Batch selected ($600 one-time) — we send 25 free verified leads first before any payment.',
   },
   'Weekly Retainer - $500/mo': {
     buttonLabel: 'Request Weekly Pipeline + 25 Free Leads',

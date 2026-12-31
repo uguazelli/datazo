@@ -3,7 +3,7 @@ const MAX_BODY_BYTES = 16 * 1024;
 const ALLOWED_PLANS = new Set([
   'Free 25-Lead Sample',
   '500 Leads - $350',
-  '1,000 Leads - $500',
+  '1,000 Leads - $600',
   'Weekly Retainer - $500/mo',
 ]);
 
